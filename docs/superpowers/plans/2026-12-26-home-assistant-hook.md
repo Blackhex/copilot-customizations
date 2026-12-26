@@ -723,7 +723,7 @@ git commit -m "Add Home Assistant notification worker" -m "Co-authored-by: Copil
 - Consumes: `com.github.copilot/hooks/scripts/notify-home-assistant.ps1`
   from Task 2 and the worker from Task 3.
 
-- [ ] **Step 1: Create `hooks.json`**
+- [x] **Step 1: Create `hooks.json`**
 
 `${PLUGIN_ROOT}` is the plugin root (this repository's root).
 
@@ -750,7 +750,7 @@ git commit -m "Add Home Assistant notification worker" -m "Co-authored-by: Copil
 }
 ```
 
-- [ ] **Step 2: Update `plugin.json`**
+- [x] **Step 2: Update `plugin.json`**
 
 Change `description` to:
 
@@ -758,7 +758,7 @@ Change `description` to:
   "description": "Reusable instructions and hooks for GitHub Copilot coding workflows."
 ```
 
-- [ ] **Step 3: Add the README Hooks section**
+- [x] **Step 3: Add the README Hooks section**
 
 Insert after the paragraph that starts with "Rules guide the agent", before
 `## Install`:
@@ -798,7 +798,7 @@ its logbook. Text longer than 100 characters is also sent through Home
 Assistant to the AI provider behind `HA_SUMMARY_ENTITY`.
 ````
 
-- [ ] **Step 4: Check that the worker runs outside the launcher's process tree**
+- [x] **Step 4: Check that the worker runs outside the launcher's process tree**
 
 Ask the user for permission before this step, because it sends one real
 notification titled `Copilot asks — copilot-customizations`.
@@ -820,7 +820,7 @@ Expected: `launcher exit=0`; `worker parent: WmiPrvSE.exe` (or
 the message `Plan check: detached worker test.` Ask the user to confirm it
 arrived.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add com.github.copilot/hooks/hooks.json README.md plugin.json

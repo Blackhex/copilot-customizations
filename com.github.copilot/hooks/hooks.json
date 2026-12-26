@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "hooks": {
+    "agentStop": [
+      {
+        "type": "command",
+        "command": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}/com.github.copilot/hooks/scripts/notify-home-assistant.ps1\"",
+        "timeoutSec": 10
+      }
+    ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "matcher": "ask_user",
+        "command": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}/com.github.copilot/hooks/scripts/notify-home-assistant.ps1\"",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}
