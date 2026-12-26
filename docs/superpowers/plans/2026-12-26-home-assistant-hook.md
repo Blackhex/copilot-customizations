@@ -210,7 +210,7 @@ git commit -m "Add Home Assistant token helpers" -m "Co-authored-by: Copilot <22
   `notify-home-assistant-worker.ps1 -PayloadPath <file>` from the same folder
   (created in Task 3).
 
-- [ ] **Step 1: Install Pester 5 for Windows PowerShell if missing**
+- [x] **Step 1: Install Pester 5 for Windows PowerShell if missing**
 
 Run:
 
@@ -220,7 +220,7 @@ powershell -NoProfile -Command "if (-not (Get-Module -ListAvailable Pester | Whe
 
 Expected: a version of `5.5.0` or later.
 
-- [ ] **Step 2: Write the failing classification tests**
+- [x] **Step 2: Write the failing classification tests**
 
 Create `tests/notify-home-assistant.Tests.ps1`:
 
@@ -296,7 +296,7 @@ Describe 'Get-NotificationRequest' {
 }
 ```
 
-- [ ] **Step 3: Run the tests to verify they fail**
+- [x] **Step 3: Run the tests to verify they fail**
 
 Run:
 
@@ -306,7 +306,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "Import-Module Pester -Mi
 
 Expected: FAIL. The script file does not exist yet, so `BeforeAll` fails.
 
-- [ ] **Step 4: Implement the launcher**
+- [x] **Step 4: Implement the launcher**
 
 Create `com.github.copilot/hooks/scripts/notify-home-assistant.ps1`:
 
@@ -395,7 +395,7 @@ if ($MyInvocation.InvocationName -ne '.') {
 }
 ```
 
-- [ ] **Step 5: Run the tests to verify they pass**
+- [x] **Step 5: Run the tests to verify they pass**
 
 Run:
 
@@ -405,7 +405,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "Import-Module Pester -Mi
 
 Expected: PASS, 6 tests.
 
-- [ ] **Step 6: Verify that the launcher ignores other tools quickly and silently**
+- [x] **Step 6: Verify that the launcher ignores other tools quickly and silently**
 
 Run from the repository root:
 
@@ -419,7 +419,7 @@ $after = @(Get-ChildItem "$env:LOCALAPPDATA\copilot-customizations\ha-notify" -F
 Expected: `exit=0 output=[]`, a time under 500 ms, and
 `new payload files: 0`.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```powershell
 git add tests/notify-home-assistant.Tests.ps1 com.github.copilot/hooks/scripts/notify-home-assistant.ps1
