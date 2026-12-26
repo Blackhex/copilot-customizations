@@ -443,7 +443,7 @@ git commit -m "Add Home Assistant notification hook launcher" -m "Co-authored-by
   throws); `Get-LastAssistantReply -TranscriptPath <string> -BeforeMs <long>
   -> string or $null`; the script entry point `-PayloadPath <string>`.
 
-- [ ] **Step 1: Add the failing worker tests**
+- [x] **Step 1: Add the failing worker tests**
 
 In `tests/notify-home-assistant.Tests.ps1`, add this line inside the
 top-level `BeforeAll`, after the launcher dot-source:
@@ -504,7 +504,7 @@ Describe 'Get-LastAssistantReply' {
 }
 ```
 
-- [ ] **Step 2: Run the tests to verify the new ones fail**
+- [x] **Step 2: Run the tests to verify the new ones fail**
 
 Run:
 
@@ -514,7 +514,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "Import-Module Pester -Mi
 
 Expected: FAIL. The worker script does not exist yet, so `BeforeAll` fails.
 
-- [ ] **Step 3: Implement the worker**
+- [x] **Step 3: Implement the worker**
 
 Create `com.github.copilot/hooks/scripts/notify-home-assistant-worker.ps1`:
 
@@ -688,7 +688,12 @@ if ($MyInvocation.InvocationName -ne '.') {
 }
 ```
 
-- [ ] **Step 4: Run the tests to verify they pass**
+> **Deviation (implementation):** `Get-Content -Tail 2000` took 3.4 s on a 2.6 MB
+> transcript, so `Get-LastAssistantReply` reads the last 4 MB through a new
+> `Read-TranscriptTail` helper (shared `FileStream`, partial first line dropped).
+> Measured 0.2-0.3 s, including on a 652 MB transcript. See the Task 3 commit.
+
+- [x] **Step 4: Run the tests to verify they pass**
 
 Run:
 
@@ -698,7 +703,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "Import-Module Pester -Mi
 
 Expected: PASS, 11 tests.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add tests/notify-home-assistant.Tests.ps1 com.github.copilot/hooks/scripts/notify-home-assistant-worker.ps1
