@@ -77,7 +77,7 @@ plugin.json                          # description mentions hooks
 These functions only wrap Win32 APIs, so they are verified with a round trip
 against a throwaway Credential Manager entry instead of unit tests.
 
-- [ ] **Step 1: Create `ha-credential.ps1`**
+- [x] **Step 1: Create `ha-credential.ps1`**
 
 ```powershell
 # Reads and writes the Home Assistant token in Windows Credential Manager
@@ -158,7 +158,7 @@ function Set-HaToken {
 }
 ```
 
-- [ ] **Step 2: Create `set-ha-token.ps1`**
+- [x] **Step 2: Create `set-ha-token.ps1`**
 
 ```powershell
 # Stores a Home Assistant long-lived access token in Windows Credential
@@ -174,7 +174,7 @@ Set-HaToken -Token $token
 Write-Host 'Stored the Home Assistant token in Credential Manager (target HomeAssistant).'
 ```
 
-- [ ] **Step 3: Verify a round trip against a throwaway entry**
+- [x] **Step 3: Verify a round trip against a throwaway entry**
 
 Run from the repository root:
 
@@ -185,7 +185,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ". .\com.github.copilot\h
 Expected output: `True` then `True`. The second line confirms that the
 existing `HomeAssistant` entry is readable; it does not print the token.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```powershell
 git add com.github.copilot/hooks/scripts/ha-credential.ps1 com.github.copilot/hooks/scripts/set-ha-token.ps1
