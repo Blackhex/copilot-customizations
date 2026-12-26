@@ -852,7 +852,7 @@ git commit -m "Register Home Assistant notification hook" -m "Co-authored-by: Co
 >   `toolCalls` shown in session logs. The launcher now handles both forms (3 new tests,
 >   14 total).
 
-- [ ] **Step 1: Ask the user to run a verification chat**
+- [x] **Step 1: Ask the user to run a verification chat**
 
 Ask the user to start a **new** chat in VS Code in this workspace and send:
 `Use ask_user to ask me to pick red or blue, then view README.md and reply with one sentence.`
@@ -863,7 +863,7 @@ only `sessionEnd`, so it does not interfere. Ask the user which notifications
 arrived and for the new chat's session id if they can find it; otherwise use
 the newest session log.
 
-- [ ] **Step 2: Inspect that session's hook runs**
+- [x] **Step 2: Inspect that session's hook runs**
 
 Save this script as `%TEMP%\hook-runs.js` (delete it at the end of the task):
 
@@ -908,7 +908,7 @@ Expected:
   batched calls: **stop and ask the user** whether to accept about 0.2 s per
   tool call or drop question notifications.
 
-- [ ] **Step 3: If the hook failed because `${PLUGIN_ROOT}` was not expanded**
+- [ ] **Step 3: If the hook failed because `${PLUGIN_ROOT}` was not expanded** _(not needed: `${PLUGIN_ROOT}` expanded and both hooks ran successfully; see the findings note above and commit d56e49f)_
 
 If Step 2 shows `success=false` with an error mentioning `${PLUGIN_ROOT}` or
 a missing file, change both `command` values in `hooks.json` to read the
@@ -927,7 +927,7 @@ git commit -am "Resolve hook script through PLUGIN_ROOT environment variable" -m
 Repeat Steps 1 and 2. If neither form works, **stop and ask the user** and
 report the hook error from Step 2.
 
-- [ ] **Step 4: Remove the old personal hook**
+- [x] **Step 4: Remove the old personal hook**
 
 Only after Steps 1 and 2 pass:
 
@@ -939,13 +939,13 @@ Get-ChildItem "$env:USERPROFILE\.copilot\hooks" -Recurse | Select-Object FullNam
 Expected: neither file is listed. Leave `herdr-agent-state.ps1` and the
 `scripts` folder alone.
 
-- [ ] **Step 5: Confirm one notification per event**
+- [ ] **Step 5: Confirm one notification per event** _(superseded: the HA logbook showed exactly one entry per event for chat 7f3b1a7c, and the removed hook only handled `sessionEnd`)_
 
 Ask the user to start another new chat and send `Reply with the word ok.`
 Exactly one `Copilot finished — copilot-customizations` notification should
 arrive. Ask the user to confirm.
 
-- [ ] **Step 6: Run the full test suite one last time and clean up**
+- [x] **Step 6: Run the full test suite one last time and clean up**
 
 Run:
 
