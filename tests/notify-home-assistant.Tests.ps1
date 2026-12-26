@@ -67,6 +67,33 @@ Describe 'Get-NotificationRequest' {
         $r.question | Should -Be 'Pick one?'
         $r.hookTimestamp | Should -Be 5
     }
+
+    It 'turns single-tool ask_user input with JSON-string toolArgs into question' {
+        $hookInput = [pscustomobject]@{
+            sessionId = 'abc'; timestamp = 1000; cwd = 'C:\p\repo'
+            toolName = 'ask_user'; toolArgs = '{"message":"Pick one?","requestedSchema":{}}'
+        }
+        $r = Get-NotificationRequest -HookInput $hookInput -NowMs 5
+        $r.kind | Should -Be 'question'
+        $r.question | Should -Be 'Pick one?'
+        $r.hookTimestamp | Should -Be 1000
+    }
+
+    It 'turns single-tool ask_user input with object toolArgs into question' {
+        $hookInput = [pscustomobject]@{
+            sessionId = 'abc'; timestamp = 1000; cwd = 'C:\p\repo'
+            toolName = 'ask_user'; toolArgs = [pscustomobject]@{ message = 'Pick one?' }
+        }
+        (Get-NotificationRequest -HookInput $hookInput -NowMs 5).question | Should -Be 'Pick one?'
+    }
+
+    It 'skips single-tool input for other tools' {
+        $hookInput = [pscustomobject]@{
+            sessionId = 'abc'; timestamp = 1000; cwd = 'C:\p\repo'
+            toolName = 'view'; toolArgs = '{"path":"x"}'
+        }
+        Get-NotificationRequest -HookInput $hookInput -NowMs 5 | Should -BeNullOrEmpty
+    }
 }
 
 Describe 'Format-NotificationBody' {

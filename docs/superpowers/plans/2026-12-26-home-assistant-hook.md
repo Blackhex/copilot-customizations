@@ -841,6 +841,17 @@ git commit -m "Register Home Assistant notification hook" -m "Co-authored-by: Co
   loaded as a local plugin in VS Code (its rules apply to sessions), so a new
   chat session picks up `hooks.json`.
 
+> **Findings during verification (Task 5):**
+> - Sessions load this plugin from the Copilot CLI cache installed from the local path
+>   (`~\.copilot\installed-plugins\_direct\copilot-customizations-*`), so
+>   `copilot plugin update copilot-customizations` is required after changes. The VS Code
+>   `chat.pluginLocations` snapshot is refreshed only when the plugin root folder's
+>   modification time changes.
+> - The runtime honors `matcher` (non-`ask_user` tools: about 3 ms).
+> - Hook commands receive `toolName` + `toolArgs` (JSON string or object), not the batched
+>   `toolCalls` shown in session logs. The launcher now handles both forms (3 new tests,
+>   14 total).
+
 - [ ] **Step 1: Ask the user to run a verification chat**
 
 Ask the user to start a **new** chat in VS Code in this workspace and send:
@@ -944,4 +955,4 @@ Remove-Item "$env:TEMP\hook-runs.js" -ErrorAction SilentlyContinue
 git status --short
 ```
 
-Expected: PASS, 11 tests, and a clean working tree.
+Expected: PASS, 14 tests, and a clean working tree.

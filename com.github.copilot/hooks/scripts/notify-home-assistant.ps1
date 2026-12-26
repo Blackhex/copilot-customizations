@@ -46,6 +46,21 @@ function Get-NotificationRequest {
             transcriptPath = $null; hookTimestamp = $hookTimestamp; question = [string]$call.args.message
         }
     }
+
+    # Hook commands receive one tool per call: toolName plus toolArgs, which may
+    # arrive as a JSON string or an object.
+    if ([string](Get-HookField $HookInput @('toolName', 'tool_name')) -eq 'ask_user') {
+        $toolArgs = Get-HookField $HookInput @('toolArgs', 'tool_input')
+        if ($toolArgs -is [string]) {
+            try { $toolArgs = $toolArgs | ConvertFrom-Json -ErrorAction Stop } catch { $toolArgs = $null }
+        }
+        $question = $null
+        if ($toolArgs) { $question = [string]$toolArgs.message }
+        return [pscustomobject]@{
+            kind = 'question'; sessionId = $sessionId; cwd = $cwd
+            transcriptPath = $null; hookTimestamp = $hookTimestamp; question = $question
+        }
+    }
     return $null
 }
 
